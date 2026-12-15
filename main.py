@@ -51,6 +51,13 @@ def main():
         )
     if "\n" in written or "\r" in written:
         raise SystemExit("entry.txt must be a single line")
+    # The joke only works as a 3 AM alert: guard the timestamp and
+    # the loss figure so a careless edit cannot quietly drop the
+    # two details that make it scan as a real status ping.
+    if not written.startswith("03:00 status:"):
+        raise SystemExit("entry.txt must open as a 03:00 status ping")
+    if "(-14%)" not in written:
+        raise SystemExit("entry.txt must carry the -14% loss figure")
 
 
 if __name__ == "__main__":
